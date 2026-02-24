@@ -28,14 +28,14 @@ exports.AnalyzeLabelDto = AnalyzeLabelDto;
 __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
-], AnalyzeLabelDto.prototype, "imageUrl", void 0);
+], AnalyzeLabelDto.prototype, "imageBase64", void 0);
 class AnalyzePhotoDto {
 }
 exports.AnalyzePhotoDto = AnalyzePhotoDto;
 __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
-], AnalyzePhotoDto.prototype, "imageUrl", void 0);
+], AnalyzePhotoDto.prototype, "imageBase64", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsEnum)(['fist', 'coin']),

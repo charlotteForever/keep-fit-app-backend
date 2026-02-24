@@ -10,7 +10,7 @@ export declare class FoodRecognitionService {
     private accessToken;
     private tokenExpiry;
     constructor();
-    recognizeFood(imageUrl: string, referenceType?: string): Promise<FoodItem[]>;
+    recognizeFood(imageBase64: string, referenceType?: string): Promise<FoodItem[]>;
     private refreshAccessToken;
     private estimateGrams;
     private getCaloriesPerGram;

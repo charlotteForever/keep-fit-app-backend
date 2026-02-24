@@ -3,10 +3,10 @@ export declare class UploadImageDto {
     contentType: string;
 }
 export declare class AnalyzeLabelDto {
-    imageUrl: string;
+    imageBase64: string;
 }
 export declare class AnalyzePhotoDto {
-    imageUrl: string;
+    imageBase64: string;
     referenceType?: string;
 }
 export declare class CreateDietRecordDto {

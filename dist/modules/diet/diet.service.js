@@ -25,15 +25,15 @@ let DietService = class DietService {
     async getUploadUrl(fileName, contentType) {
         return this.uploadService.getUploadUrl(fileName, contentType);
     }
-    async analyzeNutritionLabel(imageUrl) {
-        const result = await this.ocrService.analyzeNutritionLabel(imageUrl);
+    async analyzeNutritionLabel(imageBase64) {
+        const result = await this.ocrService.analyzeNutritionLabel(imageBase64);
         if (result.confidence < 40) {
             throw new common_1.BadRequestException('Unable to recognize nutrition label. Please try again or use quick mode.');
         }
         return result;
     }
-    async analyzePhoto(imageUrl, referenceType) {
-        const foods = await this.foodRecognitionService.recognizeFood(imageUrl, referenceType);
+    async analyzePhoto(imageBase64, referenceType) {
+        const foods = await this.foodRecognitionService.recognizeFood(imageBase64, referenceType);
         return {
             foods,
             confidence: foods.length > 0 ? foods[0].probability : 0,

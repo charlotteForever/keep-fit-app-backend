@@ -22,16 +22,12 @@ export class FoodRecognitionService {
     this.tokenExpiry = 0;
   }
 
-  async recognizeFood(imageUrl: string, referenceType?: string): Promise<FoodItem[]> {
+  async recognizeFood(imageBase64: string, referenceType?: string): Promise<FoodItem[]> {
     try {
       // Get access token if needed
       if (!this.accessToken || Date.now() > this.tokenExpiry) {
         await this.refreshAccessToken();
       }
-
-      // Download image
-      const imageResponse = await axios.get(imageUrl, { responseType: 'arraybuffer' });
-      const imageBase64 = Buffer.from(imageResponse.data).toString('base64');
 
       // Call Baidu Dish Recognition API
       const response = await axios.post(

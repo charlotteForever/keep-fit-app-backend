@@ -18,8 +18,8 @@ export class DietService {
     return this.uploadService.getUploadUrl(fileName, contentType);
   }
 
-  async analyzeNutritionLabel(imageUrl: string) {
-    const result = await this.ocrService.analyzeNutritionLabel(imageUrl);
+  async analyzeNutritionLabel(imageBase64: string) {
+    const result = await this.ocrService.analyzeNutritionLabel(imageBase64);
 
     if (result.confidence < 40) {
       throw new BadRequestException('Unable to recognize nutrition label. Please try again or use quick mode.');
@@ -28,8 +28,8 @@ export class DietService {
     return result;
   }
 
-  async analyzePhoto(imageUrl: string, referenceType?: string) {
-    const foods = await this.foodRecognitionService.recognizeFood(imageUrl, referenceType);
+  async analyzePhoto(imageBase64: string, referenceType?: string) {
+    const foods = await this.foodRecognitionService.recognizeFood(imageBase64, referenceType);
 
     return {
       foods,

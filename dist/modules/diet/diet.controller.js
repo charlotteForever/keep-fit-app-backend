@@ -26,10 +26,10 @@ let DietController = class DietController {
         return this.dietService.getUploadUrl(dto.fileName, dto.contentType);
     }
     async analyzeLabel(dto) {
-        return this.dietService.analyzeNutritionLabel(dto.imageUrl);
+        return this.dietService.analyzeNutritionLabel(dto.imageBase64);
     }
     async analyzePhoto(dto) {
-        return this.dietService.analyzePhoto(dto.imageUrl, dto.referenceType);
+        return this.dietService.analyzePhoto(dto.imageBase64, dto.referenceType);
     }
     async createRecord(user, dto) {
         return this.dietService.createRecord(user.id, dto);

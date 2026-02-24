@@ -22,12 +22,12 @@ export class DietController {
 
   @Post('analyze/label')
   async analyzeLabel(@Body() dto: AnalyzeLabelDto) {
-    return this.dietService.analyzeNutritionLabel(dto.imageUrl);
+    return this.dietService.analyzeNutritionLabel(dto.imageBase64);
   }
 
   @Post('analyze/photo')
   async analyzePhoto(@Body() dto: AnalyzePhotoDto) {
-    return this.dietService.analyzePhoto(dto.imageUrl, dto.referenceType);
+    return this.dietService.analyzePhoto(dto.imageBase64, dto.referenceType);
   }
 
   @Post('record')

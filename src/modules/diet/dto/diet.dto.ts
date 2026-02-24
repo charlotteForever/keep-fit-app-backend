@@ -10,12 +10,12 @@ export class UploadImageDto {
 
 export class AnalyzeLabelDto {
   @IsString()
-  imageUrl: string;
+  imageBase64: string;
 }
 
 export class AnalyzePhotoDto {
   @IsString()
-  imageUrl: string;
+  imageBase64: string;
 
   @IsOptional()
   @IsEnum(['fist', 'coin'])

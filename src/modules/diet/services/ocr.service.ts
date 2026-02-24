@@ -26,16 +26,12 @@ export class OcrService {
     this.tokenExpiry = 0;
   }
 
-  async analyzeNutritionLabel(imageUrl: string): Promise<OCRResult> {
+  async analyzeNutritionLabel(imageBase64: string): Promise<OCRResult> {
     try {
       // Get access token if needed
       if (!this.accessToken || Date.now() > this.tokenExpiry) {
         await this.refreshAccessToken();
       }
-
-      // Download image
-      const imageResponse = await axios.get(imageUrl, { responseType: 'arraybuffer' });
-      const imageBase64 = Buffer.from(imageResponse.data).toString('base64');
 
       // Call Baidu OCR API
       const ocrResponse = await axios.post(

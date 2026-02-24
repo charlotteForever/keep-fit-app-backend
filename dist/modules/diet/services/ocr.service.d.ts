@@ -14,7 +14,7 @@ export declare class OcrService {
     private accessToken;
     private tokenExpiry;
     constructor();
-    analyzeNutritionLabel(imageUrl: string): Promise<OCRResult>;
+    analyzeNutritionLabel(imageBase64: string): Promise<OCRResult>;
     private refreshAccessToken;
     private parseNutritionText;
     private calculateConfidence;

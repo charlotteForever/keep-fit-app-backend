@@ -13,8 +13,8 @@ export declare class DietService {
         uploadUrl: string;
         fileUrl: string;
     }>;
-    analyzeNutritionLabel(imageUrl: string): Promise<import("./services/ocr.service").OCRResult>;
-    analyzePhoto(imageUrl: string, referenceType?: string): Promise<{
+    analyzeNutritionLabel(imageBase64: string): Promise<import("./services/ocr.service").OCRResult>;
+    analyzePhoto(imageBase64: string, referenceType?: string): Promise<{
         foods: import("./services/food-recognition.service").FoodItem[];
         confidence: number;
     }>;

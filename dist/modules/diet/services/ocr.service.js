@@ -22,13 +22,11 @@ let OcrService = class OcrService {
         this.accessToken = '';
         this.tokenExpiry = 0;
     }
-    async analyzeNutritionLabel(imageUrl) {
+    async analyzeNutritionLabel(imageBase64) {
         try {
             if (!this.accessToken || Date.now() > this.tokenExpiry) {
                 await this.refreshAccessToken();
             }
-            const imageResponse = await axios_1.default.get(imageUrl, { responseType: 'arraybuffer' });
-            const imageBase64 = Buffer.from(imageResponse.data).toString('base64');
             const ocrResponse = await axios_1.default.post(`https://aip.baidubce.com/rest/2.0/ocr/v1/general_basic?access_token=${this.accessToken}`, `image=${encodeURIComponent(imageBase64)}`, {
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
