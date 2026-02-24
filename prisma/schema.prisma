@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  passwordHash  String
+  nickname      String?
+  age           Int?
+  gender        String?
+  height        Float?
+  weight        Float?
+  goalType      String?
+  dietReference Json?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  healthRecords HealthRecord[]
+  dailyStates   DailyState[]
+}
+
+model HealthRecord {
+  id        String   @id @default(uuid())
+  userId    String
+  type      String
+  date      DateTime
+  valueJson Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model DailyState {
+  id             String   @id @default(uuid())
+  userId         String
+  date           DateTime
+  calorieTotal   Int      @default(0)
+  proteinTotal   Decimal  @default(0)
+  workoutMinutes Int      @default(0)
+  score          Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+}

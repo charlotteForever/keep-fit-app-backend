@@ -1,0 +1,126 @@
+"use strict";
+var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
+    var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
+    if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
+    else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
+    return c > 3 && r && Object.defineProperty(target, key, r), r;
+};
+var __metadata = (this && this.__metadata) || function (k, v) {
+    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.UpdateDietRecordDto = exports.CreateDietRecordDto = exports.AnalyzePhotoDto = exports.AnalyzeLabelDto = exports.UploadImageDto = void 0;
+const class_validator_1 = require("class-validator");
+class UploadImageDto {
+}
+exports.UploadImageDto = UploadImageDto;
+__decorate([
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], UploadImageDto.prototype, "fileName", void 0);
+__decorate([
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], UploadImageDto.prototype, "contentType", void 0);
+class AnalyzeLabelDto {
+}
+exports.AnalyzeLabelDto = AnalyzeLabelDto;
+__decorate([
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], AnalyzeLabelDto.prototype, "imageUrl", void 0);
+class AnalyzePhotoDto {
+}
+exports.AnalyzePhotoDto = AnalyzePhotoDto;
+__decorate([
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], AnalyzePhotoDto.prototype, "imageUrl", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsEnum)(['fist', 'coin']),
+    __metadata("design:type", String)
+], AnalyzePhotoDto.prototype, "referenceType", void 0);
+class CreateDietRecordDto {
+}
+exports.CreateDietRecordDto = CreateDietRecordDto;
+__decorate([
+    (0, class_validator_1.IsEnum)(['nutrition_label', 'reference_photo', 'quick']),
+    __metadata("design:type", String)
+], CreateDietRecordDto.prototype, "mode", void 0);
+__decorate([
+    (0, class_validator_1.IsEnum)(['pending', 'confirmed']),
+    __metadata("design:type", String)
+], CreateDietRecordDto.prototype, "status", void 0);
+__decorate([
+    (0, class_validator_1.IsEnum)(['breakfast', 'lunch', 'dinner', 'snack']),
+    __metadata("design:type", String)
+], CreateDietRecordDto.prototype, "mealType", void 0);
+__decorate([
+    (0, class_validator_1.IsArray)(),
+    __metadata("design:type", Array)
+], CreateDietRecordDto.prototype, "images", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsObject)(),
+    __metadata("design:type", Object)
+], CreateDietRecordDto.prototype, "nutritionPer100g", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsNumber)(),
+    __metadata("design:type", Number)
+], CreateDietRecordDto.prototype, "consumedGrams", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsArray)(),
+    __metadata("design:type", Array)
+], CreateDietRecordDto.prototype, "items", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsObject)(),
+    __metadata("design:type", Object)
+], CreateDietRecordDto.prototype, "total", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsObject)(),
+    __metadata("design:type", Object)
+], CreateDietRecordDto.prototype, "reference", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreateDietRecordDto.prototype, "source", void 0);
+class UpdateDietRecordDto {
+}
+exports.UpdateDietRecordDto = UpdateDietRecordDto;
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsEnum)(['pending', 'confirmed']),
+    __metadata("design:type", String)
+], UpdateDietRecordDto.prototype, "status", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsEnum)(['breakfast', 'lunch', 'dinner', 'snack']),
+    __metadata("design:type", String)
+], UpdateDietRecordDto.prototype, "mealType", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsObject)(),
+    __metadata("design:type", Object)
+], UpdateDietRecordDto.prototype, "nutritionPer100g", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsNumber)(),
+    __metadata("design:type", Number)
+], UpdateDietRecordDto.prototype, "consumedGrams", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsArray)(),
+    __metadata("design:type", Array)
+], UpdateDietRecordDto.prototype, "items", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsObject)(),
+    __metadata("design:type", Object)
+], UpdateDietRecordDto.prototype, "total", void 0);
+//# sourceMappingURL=diet.dto.js.map
