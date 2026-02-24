@@ -1,4 +1,4 @@
-import { IsString, IsEnum, IsOptional, IsArray, IsObject, IsInt, IsNumber } from 'class-validator';
+import { IsString, IsEnum, IsOptional, IsArray, IsObject, IsNumber } from 'class-validator';
 
 export class UploadImageDto {
   @IsString()
@@ -32,8 +32,9 @@ export class CreateDietRecordDto {
   @IsEnum(['breakfast', 'lunch', 'dinner', 'snack'])
   mealType: string;
 
+  @IsOptional()
   @IsArray()
-  images: Array<{ url: string }>;
+  images?: Array<{ url: string }>;
 
   @IsOptional()
   @IsObject()

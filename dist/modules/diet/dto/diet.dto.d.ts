@@ -13,7 +13,7 @@ export declare class CreateDietRecordDto {
     mode: string;
     status: string;
     mealType: string;
-    images: Array<{
+    images?: Array<{
         url: string;
     }>;
     nutritionPer100g?: {

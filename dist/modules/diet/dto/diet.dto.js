@@ -57,6 +57,7 @@ __decorate([
     __metadata("design:type", String)
 ], CreateDietRecordDto.prototype, "mealType", void 0);
 __decorate([
+    (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsArray)(),
     __metadata("design:type", Array)
 ], CreateDietRecordDto.prototype, "images", void 0);
