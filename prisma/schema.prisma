@@ -22,8 +22,9 @@ model User {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
-  healthRecords HealthRecord[]
-  dailyStates   DailyState[]
+  healthRecords    HealthRecord[]
+  dailyStates      DailyState[]
+  aiConversations  AiConversation[]
 }
 
 model HealthRecord {
@@ -52,4 +53,28 @@ model DailyState {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, date])
+}
+
+model AiConversation {
+  id        String   @id @default(uuid())
+  userId    String
+  title     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user     User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages AiMessage[]
+}
+
+model AiMessage {
+  id             String   @id @default(uuid())
+  conversationId String
+  role           String   // 'user' | 'assistant' | 'tool'
+  content        String?
+  toolName       String?
+  toolCallId     String?
+  toolCallsJson  Json?    // 存储 assistant 消息中的 tool_calls 数组
+  createdAt      DateTime @default(now())
+
+  conversation AiConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
 }

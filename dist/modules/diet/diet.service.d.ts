@@ -20,29 +20,29 @@ export declare class DietService {
     }>;
     createRecord(userId: string, dto: CreateDietRecordDto): Promise<{
         id: string;
+        createdAt: Date;
+        updatedAt: Date;
         type: string;
         date: Date;
         valueJson: import("@prisma/client/runtime/library").JsonValue;
-        createdAt: Date;
-        updatedAt: Date;
         userId: string;
     }>;
     updateRecord(userId: string, recordId: string, dto: UpdateDietRecordDto): Promise<{
         id: string;
+        createdAt: Date;
+        updatedAt: Date;
         type: string;
         date: Date;
         valueJson: import("@prisma/client/runtime/library").JsonValue;
-        createdAt: Date;
-        updatedAt: Date;
         userId: string;
     }>;
     getRecords(userId: string, startDate?: Date, endDate?: Date): Promise<{
         id: string;
+        createdAt: Date;
+        updatedAt: Date;
         type: string;
         date: Date;
         valueJson: import("@prisma/client/runtime/library").JsonValue;
-        createdAt: Date;
-        updatedAt: Date;
         userId: string;
     }[]>;
     deleteRecord(userId: string, recordId: string): Promise<{

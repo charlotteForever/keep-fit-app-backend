@@ -14,6 +14,7 @@ const auth_module_1 = require("./modules/auth/auth.module");
 const user_module_1 = require("./modules/user/user.module");
 const diet_module_1 = require("./modules/diet/diet.module");
 const dashboard_module_1 = require("./modules/dashboard/dashboard.module");
+const ai_module_1 = require("./modules/ai/ai.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -28,6 +29,7 @@ exports.AppModule = AppModule = __decorate([
             user_module_1.UserModule,
             diet_module_1.DietModule,
             dashboard_module_1.DashboardModule,
+            ai_module_1.AiModule,
         ],
     })
 ], AppModule);

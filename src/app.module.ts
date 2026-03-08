@@ -5,6 +5,8 @@ import { AuthModule } from './modules/auth/auth.module';
 import { UserModule } from './modules/user/user.module';
 import { DietModule } from './modules/diet/diet.module';
 import { DashboardModule } from './modules/dashboard/dashboard.module';
+import { AiProxyModule } from './modules/ai-proxy/ai-proxy.module';
+import { InternalAiToolsModule } from './modules/internal-ai-tools/internal-ai-tools.module';
 
 @Module({
   imports: [
@@ -16,6 +18,8 @@ import { DashboardModule } from './modules/dashboard/dashboard.module';
     UserModule,
     DietModule,
     DashboardModule,
+    AiProxyModule,
+    InternalAiToolsModule,
   ],
 })
 export class AppModule {}
